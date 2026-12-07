@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lomando ─ GALLERY</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="gallery">
+<header>
+  <h1>GALLERY</h1>
+  <p class="lead" id="lead"></p>
+</header>
+<p class="lockmsg" id="lockmsg"></p>
+<div class="grid" id="grid"></div>
+<footer><a href="index.html">← 回到 lomando</a></footer>
+
+<script src="common.js"></script>
+<script>
+  (function () {
+    const cleared = localStorage.getItem("lomando_clear") === "1";
+    const grid = document.getElementById("grid");
+    document.getElementById("lead").textContent = cleared
+      ? "恭喜你活著走出了奇妙島。這些是你在島上「遇見」的東西。"
+      : "畫廊尚未開放。";
+    if (!cleared) {
+      document.getElementById("lockmsg").innerHTML =
+        "你還沒有走完奇妙島。<br>去找咪咪吧。她在首頁等你。";
+    }
+    LM.chars.forEach((c) => {
+      const card = LM.el("div", "gcard" + (c.friendly ? " friendly" : "") + (cleared ? "" : " locked"));
+      card.innerHTML =
+        `<div class="art">${c.art()}</div>` +
+        `<div class="info"><span class="tag">${cleared ? c.tag : "？？？"}</span>` +
+        `<h3>${cleared ? c.name : "？？？"}</h3>` +
+        `<p>${cleared ? c.desc : "這張插圖還沒有解鎖。"}</p></div>`;
+      grid.appendChild(card);
+    });
+  })();
+</script>
+</body>
+</html>

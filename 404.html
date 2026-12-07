@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 Not Found</title>
+<style>
+  body { margin: 0; font-family: Times, serif; background: #fff; color: #000; transition: background 1.5s, color 1.5s; min-height: 100vh; }
+  .plain { padding: 8px 20px; }
+  .plain h1 { font-size: 2em; margin: .67em 0; }
+  .plain hr { border: 0; border-top: 1px solid #aaa; }
+  body.dark { background: #000; color: #c00; }
+  #lady { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 2s; text-align: center; font-family: "Microsoft JhengHei", sans-serif; }
+  body.dark #lady { opacity: 1; pointer-events: all; }
+  body.dark .plain { opacity: 0; transition: opacity .8s; }
+  #lady .f { width: min(320px, 70vw); filter: contrast(1.2) drop-shadow(0 0 30px #600); cursor: pointer; animation: breathe 3s ease-in-out infinite; }
+  #lady .f svg { width: 100%; height: auto; display: block; }
+  @keyframes breathe { 50% { transform: scale(1.04); } }
+  #lady p { margin: 6px; letter-spacing: 3px; }
+  #lady small { color: #555; margin-top: 18px; }
+  #lady a { color: #300; text-decoration: none; }
+  .zoom .f { animation: z .4s forwards !important; }
+  @keyframes z { to { transform: scale(6); opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="plain">
+  <h1>Not Found</h1>
+  <p>The requested URL /present/mimi_goods.html was not found on this server.</p>
+  <hr>
+  <address>Apache/2.2.3 Server at fancy-island.jp Port 80</address>
+</div>
+
+<div id="lady">
+  <div class="f" id="face"></div>
+  <p id="t1"></p>
+  <p id="t2"></p>
+  <small>（點擊她回去）<a href="Nikki.html">　.</a></small>
+</div>
+
+<script src="common.js"></script>
+<script>
+  document.getElementById("face").innerHTML = LM.face(LM.F.lady404);
+  const lines = ["這個頁面不存在。", "……你也是。", "不該亂點廣告的喔。", "噓——", "我的嘴巴被封住了，所以只好用剪刀說話。"];
+  setTimeout(() => {
+    document.body.classList.add("dark");
+    document.title = "404 ─ ここには何もない";
+    document.getElementById("t1").textContent = lines[0];
+    setTimeout(() => (document.getElementById("t2").textContent = lines[1]), 1800);
+  }, 2600);
+  let n = 0;
+  document.getElementById("face").onclick = () => {
+    LM.audio.init();
+    LM.audio.snip();
+    n++;
+    if (n < 3) {
+      document.getElementById("t1").textContent = lines[1 + n];
+      document.getElementById("t2").textContent = "喀嚓。";
+      return;
+    }
+    LM.audio.scream();
+    document.getElementById("lady").classList.add("zoom");
+    setTimeout(() => (location.href = "index.html"), 600);
+  };
+</script>
+</body>
+</html>

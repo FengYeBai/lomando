@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>奇妙島へようこそ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="game">
+<div id="game">
+  <div id="hud"><span id="hp"></span><span id="loc"></span><span id="gun"></span></div>
+  <div id="stage" class="stage scene-black"></div>
+  <div id="timer"><div></div></div>
+  <div id="textbox">
+    <div id="text"></div>
+    <div id="choices"></div>
+  </div>
+</div>
+
+<div id="flash"></div>
+<div id="red"></div>
+<div id="scare"></div>
+
+<div id="start" class="overlay on">
+  <h1>FANCY ISLAND</h1>
+  <p>Visitor，歡迎來到奇妙島。<br>⚠ 本遊戲含有恐怖畫面、突然出現的影像與尖叫聲。<br>建議開啟聲音，獨自一人在夜晚遊玩。</p>
+  <button id="startBtn">▶ 進入奇妙島</button>
+</div>
+
+<div id="dead" class="overlay">
+  <div class="dface"></div>
+  <h2>GAME OVER</h2>
+  <p class="dmsg"></p>
+  <div>
+    <button id="retry">再試一次</button>
+    <a href="index.html">回到首頁</a>
+  </div>
+</div>
+
+<script src="common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
